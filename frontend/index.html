@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MotionForge AI</title>
+
+    <meta name="theme-color" content="#111827">
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="stylesheet" href="css/theme.css">
+
+</head>
+
+<body>
+
+    <!-- ===============================
+         APP
+    ================================ -->
+
+    <div class="app">
+
+        <!-- ===============================
+             CABEÇALHO
+        ================================ -->
+
+        <header class="header">
+
+            <h1 class="logo">
+                MotionForge AI
+            </h1>
+
+            <p class="subtitle">
+                Transforme imagens em animações com Inteligência Artificial
+            </p>
+            
+            <p id="appMode" class="app-mode">
+    Carregando modo...
+</p>
+
+        </header>
+
+        <!-- ===============================
+             CONTEÚDO
+        ================================ -->
+
+        <main class="content">
+
+            <!-- Prévia -->
+
+            <section class="preview-card">
+
+                <input
+                    type="file"
+                    id="imageInput"
+                    accept="image/*"
+                    hidden>
+
+                <img
+                    id="preview"
+                    src=""
+                    alt="Prévia da imagem">
+
+            </section>
+            <section class="queue-panel">
+
+    <h3>📋 Fila de Processamento</h3>
+
+    <p>
+        Tarefas:
+        <span id="queueCount">0</span>
+    </p>
+
+    <p>
+        Status:
+        <span id="queueStatus">Aguardando</span>
+    </p>
+
+</section>
+
+<section class="monitor-panel">
+
+    <h3>📊 Monitor do Sistema</h3>
+
+    <p><span>Modo</span><span id="monitorMode"></span></p>
+
+    <p><span>Servidor</span><span id="monitorServer"></span></p>
+
+    <p><span>Modelo IA</span><span id="monitorAI"></span></p>
+
+    <p><span>Fila</span><span id="monitorQueue">0</span></p>
+
+    <p><span>Concluídos</span><span id="monitorCompleted">0</span></p>
+
+</section>
+
+            <!-- Botões -->
+
+
+<section class="profile-panel">
+
+    <h3>🎯 Destino da Exportação</h3>
+
+    <div class="destination-grid">
+
+        <!-- TikTok -->
+
+        <button
+            class="destination-card"
+            id="destTikTok"
+            data-profile="tiktok"
+            data-ratio="9:16"
+            data-resolution="1080x1920"
+            data-title="TikTok">
+
+            <span class="icon">🎵</span>
+
+            <strong>TikTok</strong>
+
+            <small>📱 Vertical • 9:16</small>
+
+            <small>📺 1080 × 1920</small>
+
+            <small class="badge">🏆 Mais usado</small>
+
+        </button>
+
+        <!-- Shorts -->
+
+        <button
+            class="destination-card"
+            id="destShorts"
+            data-profile="shorts"
+            data-ratio="9:16"
+            data-resolution="1080x1920"
+            data-title="YouTube Shorts">
+
+            <span class="icon">▶️</span>
+
+            <strong>YouTube Shorts</strong>
+
+            <small>📱 Vertical • 9:16</small>
+
+            <small>📺 1080 × 1920</small>
+
+            <small class="badge">🔥 Em alta</small>
+
+        </button>
+
+        <!-- YouTube -->
+
+        <button
+            class="destination-card"
+            id="destYoutube"
+            data-profile="youtube"
+            data-ratio="16:9"
+            data-resolution="1920x1080"
+            data-title="YouTube">
+
+            <span class="icon">🎥</span>
+
+            <strong>YouTube</strong>
+
+            <small>🖥️ Horizontal • 16:9</small>
+
+            <small>📺 1920 × 1080</small>
+
+            <small class="badge">⭐ Melhor qualidade</small>
+
+        </button>
+
+        <!-- Instagram Reels -->
+
+        <button
+            class="destination-card"
+            id="destReels"
+            data-profile="reels"
+            data-ratio="9:16"
+            data-resolution="1080x1920"
+            data-title="Instagram Reels">
+
+            <span class="icon">📸</span>
+
+            <strong>Instagram Reels</strong>
+
+            <small>📱 Vertical • 9:16</small>
+
+            <small>📺 1080 × 1920</small>
+
+            <small class="badge">📈 Tendência</small>
+
+        </button>
+
+        <!-- Instagram Feed -->
+
+        <button
+            class="destination-card"
+            id="destFeed"
+            data-profile="feed"
+            data-ratio="1:1"
+            data-resolution="1080x1080"
+            data-title="Instagram Feed">
+
+            <span class="icon">🖼️</span>
+
+            <strong>Instagram Feed</strong>
+
+            <small>⬜ Quadrado • 1:1</small>
+
+            <small>📺 1080 × 1080</small>
+
+            <small class="badge">🖼️ Feed</small>
+
+        </button>
+
+        <!-- Personalizado -->
+
+        <button
+            class="destination-card"
+            id="destCustom"
+            data-profile="custom"
+            data-ratio="Livre"
+            data-resolution="Personalizada"
+            data-title="Personalizado">
+
+            <span class="icon">⚙️</span>
+
+            <strong>Personalizado</strong>
+
+            <small>📐 Configuração livre</small>
+
+            <small>📺 Escolhida pelo usuário</small>
+
+            <small class="badge">⚙️ Avançado</small>
+
+        </button>
+
+    </div>
+
+</section>
+<!---->
+
+<section class="animation-panel">
+
+    <h3>🎬 Configuração da Animação</h3>
+
+    <div class="config-item">
+
+        <label for="durationSelect">
+
+            ⏱️ Duração
+
+        </label>
+
+        <select id="durationSelect">
+
+            <option value="3">3 segundos</option>
+
+            <option value="5">5 segundos</option>
+
+            <option value="8">8 segundos</option>
+
+            <option value="10" selected>10 segundos</option>
+
+        </select>
+
+    </div>
+
+    <div class="config-item">
+
+        <label for="fpsSelect">
+
+            🎞️ FPS
+
+        </label>
+
+        <select id="fpsSelect">
+
+            <option value="24">24 FPS</option>
+
+            <option value="30" selected>30 FPS</option>
+
+            <option value="60">60 FPS</option>
+
+        </select>
+
+    </div>
+
+    <div class="config-item">
+
+        <label for="qualitySelect">
+
+            🎨 Qualidade
+
+        </label>
+
+        <select id="qualitySelect">
+
+            <option value="low">Baixa</option>
+
+            <option value="medium">Média</option>
+
+            <option value="high" selected>Alta</option>
+
+        </select>
+
+    </div>
+
+</section>
+
+<section class="summary-panel">
+
+    <h3>📋 Resumo do Projeto</h3>
+
+    <div class="summary-item">
+        <span>🖼 Imagem</span>
+        <span id="summaryImage">Não selecionada</span>
+    </div>
+
+    <div class="summary-item">
+        <span>🎯 Destino</span>
+        <span id="summaryProfile">TikTok</span>
+    </div>
+
+    <div class="summary-item">
+        <span>📐 Proporção</span>
+        <span id="summaryRatio">9:16</span>
+    </div>
+
+    <div class="summary-item">
+        <span>📺 Resolução</span>
+        <span id="summaryResolution">1080×1920</span>
+    </div>
+
+    <div class="summary-item">
+        <span>⏱ Duração</span>
+        <span id="summaryDuration">10 s</span>
+    </div>
+
+    <div class="summary-item">
+        <span>🎞 FPS</span>
+        <span id="summaryFps">30</span>
+    </div>
+
+    <div class="summary-item">
+        <span>🎨 Qualidade</span>
+        <span id="summaryQuality">Alta</span>
+    </div>
+
+    <div class="summary-item">
+        <span>🤖 Modelo IA</span>
+        <span id="summaryAI">LivePortrait</span>
+    </div>
+
+    <div class="summary-item">
+        <span>🖥 Servidor</span>
+        <span id="summaryServer">Aguardando...</span>
+    </div>
+
+</section>
+
+            <section class="actions">
+
+                <button id="imageBtn">
+
+                    🖼 Escolher imagem
+
+                </button>
+
+                <button id="generateBtn">
+
+                    🎬 Gerar animação
+
+                </button>
+
+                <button id="historyBtn">
+
+                    📂 Histórico
+
+                </button>
+
+                <button id="settingsBtn">
+
+                    ⚙ Configurações
+
+                </button>
+
+            </section>
+
+        </main>
+
+        <!-- ===============================
+             RODAPÉ
+        ================================ -->
+
+        <footer class="footer">
+
+            <div>
+
+                Servidor
+
+                <span id="serverStatus">
+
+                    Offline 🔴
+
+                </span>
+
+            </div>
+
+            <div>
+
+                MotionForge AI
+
+                <strong>
+
+                    v1.0.0-beta
+
+                </strong>
+
+            </div>
+
+        </footer>
+
+    </div>
+    <div id="historyModal" class="history-modal">
+
+    <div class="history-window">
+
+        <h2>📂 Histórico</h2>
+
+        <div id="historyList"></div>
+
+        <button onclick="closeHistory()">
+            Fechar
+        </button>
+
+    </div>
+
+</div>
+<!-- ==========================
+     TOAST
+========================== -->
+
+<div id="toastContainer"></div>
+<script src="js/config.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/upload.js"></script>
+<script src="js/api.js"></script>
+<script src="js/monitor.js"></script>
+<script src="js/queue.js"></script>
+<script src="js/project.js"></script>
+<script src="js/summary.js"></script>
+<script src="js/history.js"></script>
+<script src="js/history_ui.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+
+</html>
